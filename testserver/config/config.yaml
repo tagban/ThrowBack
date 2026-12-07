@@ -1,0 +1,92 @@
+# Name of the server as it appears on the Tracker
+Name: Local Test Server
+
+# Description of the server as it appears on the tracker
+Description: mobius test server for the PowerPC Hotline client (local only)
+
+# Path to server banner image.  Only known to work in the 1.8 clients.
+#  * The banner must be under 256K (262,140 bytes specifically)
+#  * The standard size for a banner is 468 pixels wide and 60 pixels tall.
+#  * The banner must be saved in the same folder this file.
+#  * The banner must be a jpg or gif
+BannerFile: "banner.jpg"
+
+# Optional local directory of banners. Relative paths start at the config directory;
+# absolute paths are also accepted. When set, choose one random image per client
+# session. Read only immediate, non-hidden regular .jpg/.jpeg/.gif files (case
+# insensitive); skip subdirectories, symlinks, unreadable files, and empty files.
+# If no usable images can be loaded, warn and fall back to BannerFile above.
+# SIGHUP or POST /api/v1/reload refreshes images for new sessions; existing sessions
+# keep their image. Restart after changing these config settings.
+# BannerDirectory: "banners"
+
+# Path to the Files directory, by default in a subdirectory of the config root named Files
+FileRoot: Files
+
+# Enable tracker registration.  Must be "true" or "false".
+EnableTrackerRegistration: false
+
+# List of trackers to register with in colon delimited form of hostname/port/password (optional).
+Trackers:
+  - hltracker.com:5499
+  - tracker.preterhuman.net:5499
+  - saddle.dyndns.org:5499
+  - hotline.kicks-ass.net:5499
+# - example-tracker-with-password.com:5499:mypassword
+
+# Text encoding used for file and folder names and server-generated feed news.
+# User-authored chat, news, replies, and usernames remain raw protocol bytes.
+# Supported values:
+#   "macintosh" - Converts filesystem names and feed news for classic Hotline clients (default)
+#   "utf8"      - Leaves UTF-8 filesystem names and feed news unchanged (modern clients only)
+# If omitted, defaults to "macintosh".
+Encoding: macintosh
+
+# Preserve resource forks and file type/creator codes for files uploaded by Macintosh clients.
+# This comes with trade-offs.  For more details, see:
+# https://github.com/jhalter/mobius/wiki/Resource-fork-support-in-Mobius
+# Must be "true" or "false".
+PreserveResourceForks: true
+
+# Optional custom date format for flat news postings
+# The value must be a string using Golang's "example-based" formatting, which uses a special reference time of
+# Mon Jan 2 15:04:05 MST 2006 to determine the output format.
+#
+# Examples:
+#   "Jan 02 15:04 2006"
+#   "01/02/2006 15:04"
+#
+# More details: herehttps://yourbasic.org/golang/format-parse-string-time-date-example/
+NewsDateFormat: ""
+
+# Optional custom delimiter between flat news postings
+NewsDelimiter: ""
+
+# Optional mappings from existing ordinary news categories to public RSS or
+# Atom feeds. Opening a mapped category checks its source and imports unseen
+# entries as ordinary root articles in ThreadedNews.yaml. The complete category
+# path must already exist. Feed formats are detected automatically.
+#
+# NewsFeeds:
+#   - CategoryPath: ["Software Updates", "Afterglow"]
+#     URL: "https://morphing.cloud/afterglow/appcast.xml"
+#   - CategoryPath: ["Software Updates", "Mobius"]
+#     URL: "https://github.com/jhalter/mobius/releases.atom"
+NewsFeeds: []
+
+# Maximum simultaneous downloads; currently unimplemented
+MaxDownloads: 0
+
+# Maximum simultaneous downloads per client; currently unimplemented
+MaxDownloadsPerClient: 0
+
+# Maximum simultaneous connections/IP; currently unimplemented
+MaxConnectionsPerIP: 0
+
+# List of Regular Expression filters for the Files list
+IgnoreFiles:
+  - '^\.'     # Ignore all files starting with ".".  Leave this set if you are using the PreserveResourceForks option.
+  - '^@'       # Ignore all files starting with "@"
+
+# Enable service announcement on local network with Bonjour
+EnableBonjour: false

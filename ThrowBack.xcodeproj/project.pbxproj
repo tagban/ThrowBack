@@ -1,0 +1,363 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 45;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F476B6277985322DA2604CA0 /* HLAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 74FB35C176CE0DCD0136ABF0 /* HLAppDelegate.m */; };
+		36BF57849889108502041104 /* HLClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 74D5CC9AED1F68BB1B4B16E2 /* HLClient.m */; };
+		64FFF2DF6BBD5B2808FAEB66 /* HLConnectPane.m in Sources */ = {isa = PBXBuildFile; fileRef = D0F98DA757AAC95507D53CE9 /* HLConnectPane.m */; };
+		B31D7DDCFA7222E82154A16F /* HLDevDriver.m in Sources */ = {isa = PBXBuildFile; fileRef = D2B48CEFED0B080EE22F3FFE /* HLDevDriver.m */; };
+		3C384062922D309508E5E6A4 /* HLFilesPane.m in Sources */ = {isa = PBXBuildFile; fileRef = A0C2DCAC330E8A9CE4B04E25 /* HLFilesPane.m */; };
+		198B05E3BEDC23565DBADDD5 /* HLIconStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 3920C5B7B801DA3F8F814A3B /* HLIconStore.m */; };
+		7F66B7971C56D9C00DEB8B39 /* HLInfoPane.m in Sources */ = {isa = PBXBuildFile; fileRef = BD8E4C2A56B9423A0D6098B5 /* HLInfoPane.m */; };
+		B5E0D95E11803BCEDA16DB21 /* HLMainWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 29D9B2728A0AC637F76792DF /* HLMainWindowController.m */; };
+		0494FC1CE8735EBD17D8D40A /* HLMessagePane.m in Sources */ = {isa = PBXBuildFile; fileRef = B25A909711B13038A235FC73 /* HLMessagePane.m */; };
+		6188E1059207C5290B5610DD /* HLNewsPane.m in Sources */ = {isa = PBXBuildFile; fileRef = DD3323644BB95F8EF12C0AA9 /* HLNewsPane.m */; };
+		46472B2F4D3F52EA48CF4583 /* HLPane.m in Sources */ = {isa = PBXBuildFile; fileRef = 756E2E16DBB2A346CC85DC1D /* HLPane.m */; };
+		F8A46F9A4934F975C040DEB9 /* HLPrefsWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 33C2F575CB37B313E77097AC /* HLPrefsWindowController.m */; };
+		3AAC331E57A144DC98533277 /* HLServerDirectory.m in Sources */ = {isa = PBXBuildFile; fileRef = 8016BDE20E10C023DEADE6A8 /* HLServerDirectory.m */; };
+		6253BE9F37372968DD9B85A3 /* HLSession.m in Sources */ = {isa = PBXBuildFile; fileRef = A3E83635E96136F09AB6BD00 /* HLSession.m */; };
+		CF221830A2D32DCE6A5AB1CC /* HLTabBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 207603DE8F993F14D8CF3E6F /* HLTabBar.m */; };
+		01597873A70F015D2E7BC4D4 /* HLTranscriptView.m in Sources */ = {isa = PBXBuildFile; fileRef = 079A5FED9CC959AA5360744B /* HLTranscriptView.m */; };
+		4D5E92E200039A17EE80FF03 /* HLTransfer.m in Sources */ = {isa = PBXBuildFile; fileRef = 75A1FE7E7ACCA2C0C3C1AEFB /* HLTransfer.m */; };
+		43FA672F3A6B14512CE5615E /* HLTransfersController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D300BA972F28A580E159E8E /* HLTransfersController.m */; };
+		D249ED3E97B4593F5DDE2787 /* HLUserCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E507D61C18860D0E444DF19 /* HLUserCell.m */; };
+		3EE9A7DF2A2A222EF63BD501 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 372163AE09F3DCBD856F13AD /* main.m */; };
+		8D109D8187A15D4BA2B84A0F /* hlconn.c in Sources */ = {isa = PBXBuildFile; fileRef = 593F874A65890931A217613A /* hlconn.c */; };
+		F92039B88A56AFCEBFBED6FF /* hlformat.c in Sources */ = {isa = PBXBuildFile; fileRef = 276BBED24587F015A69E4B84 /* hlformat.c */; };
+		F36EC0C37F15941C1867EAD8 /* hlproto.c in Sources */ = {isa = PBXBuildFile; fileRef = BC36106F50142A1122C14263 /* hlproto.c */; };
+		F0893EA8793CB705303AAEEE /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 304C0F14AE041EB93553B239 /* Cocoa.framework */; };
+		315B3E0124E79B64B629B65E /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6A7D03C2F572DCBD832D95E7 /* Security.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A4D870E7B28244E4353F28EF /* HLAppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLAppDelegate.h; sourceTree = "<group>"; };
+		74FB35C176CE0DCD0136ABF0 /* HLAppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLAppDelegate.m; sourceTree = "<group>"; };
+		34951BD873B8ED731211809C /* HLClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLClient.h; sourceTree = "<group>"; };
+		74D5CC9AED1F68BB1B4B16E2 /* HLClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLClient.m; sourceTree = "<group>"; };
+		1BD695FF9A110FCE1FFCFDC0 /* HLConnectPane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLConnectPane.h; sourceTree = "<group>"; };
+		D0F98DA757AAC95507D53CE9 /* HLConnectPane.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLConnectPane.m; sourceTree = "<group>"; };
+		FBFCAF53F82519B759BA62BC /* HLDevDriver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLDevDriver.h; sourceTree = "<group>"; };
+		D2B48CEFED0B080EE22F3FFE /* HLDevDriver.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLDevDriver.m; sourceTree = "<group>"; };
+		406467DA6271C42186CE09D7 /* HLFilesPane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLFilesPane.h; sourceTree = "<group>"; };
+		A0C2DCAC330E8A9CE4B04E25 /* HLFilesPane.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLFilesPane.m; sourceTree = "<group>"; };
+		33E32FF1CEAAACC3C699202C /* HLIconStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLIconStore.h; sourceTree = "<group>"; };
+		3920C5B7B801DA3F8F814A3B /* HLIconStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLIconStore.m; sourceTree = "<group>"; };
+		8FE30A2BF7406EEC8552F1FA /* HLInfoPane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLInfoPane.h; sourceTree = "<group>"; };
+		BD8E4C2A56B9423A0D6098B5 /* HLInfoPane.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLInfoPane.m; sourceTree = "<group>"; };
+		459965C0C698563DF8686B17 /* HLMainWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLMainWindowController.h; sourceTree = "<group>"; };
+		29D9B2728A0AC637F76792DF /* HLMainWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLMainWindowController.m; sourceTree = "<group>"; };
+		E3B5D92F5A76B1F4BFCB390F /* HLMessagePane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLMessagePane.h; sourceTree = "<group>"; };
+		B25A909711B13038A235FC73 /* HLMessagePane.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLMessagePane.m; sourceTree = "<group>"; };
+		839E46020987C3A36082528C /* HLNewsPane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLNewsPane.h; sourceTree = "<group>"; };
+		DD3323644BB95F8EF12C0AA9 /* HLNewsPane.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLNewsPane.m; sourceTree = "<group>"; };
+		DE535C598949FF88E939215D /* HLPane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLPane.h; sourceTree = "<group>"; };
+		756E2E16DBB2A346CC85DC1D /* HLPane.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLPane.m; sourceTree = "<group>"; };
+		CAD79E7170AFDDC22DBA017D /* HLPrefsWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLPrefsWindowController.h; sourceTree = "<group>"; };
+		33C2F575CB37B313E77097AC /* HLPrefsWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLPrefsWindowController.m; sourceTree = "<group>"; };
+		582AD693D807CAAE8C77CC27 /* HLServerDirectory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLServerDirectory.h; sourceTree = "<group>"; };
+		8016BDE20E10C023DEADE6A8 /* HLServerDirectory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLServerDirectory.m; sourceTree = "<group>"; };
+		899751C87F4F89E8483C3C13 /* HLSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLSession.h; sourceTree = "<group>"; };
+		A3E83635E96136F09AB6BD00 /* HLSession.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLSession.m; sourceTree = "<group>"; };
+		E66E08F8314C58016F0F7A08 /* HLTabBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLTabBar.h; sourceTree = "<group>"; };
+		207603DE8F993F14D8CF3E6F /* HLTabBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLTabBar.m; sourceTree = "<group>"; };
+		6F980BC3B4178713BA017267 /* HLTranscriptView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLTranscriptView.h; sourceTree = "<group>"; };
+		079A5FED9CC959AA5360744B /* HLTranscriptView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLTranscriptView.m; sourceTree = "<group>"; };
+		460824C2F14E1C8FA1CE2F7A /* HLTransfer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLTransfer.h; sourceTree = "<group>"; };
+		75A1FE7E7ACCA2C0C3C1AEFB /* HLTransfer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLTransfer.m; sourceTree = "<group>"; };
+		3362A4CC6778A6CF4B50B42C /* HLTransfersController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLTransfersController.h; sourceTree = "<group>"; };
+		8D300BA972F28A580E159E8E /* HLTransfersController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLTransfersController.m; sourceTree = "<group>"; };
+		FD2D53F6A83B2EA8E0835D6F /* HLUserCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLUserCell.h; sourceTree = "<group>"; };
+		7E507D61C18860D0E444DF19 /* HLUserCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLUserCell.m; sourceTree = "<group>"; };
+		9886A4B99FAC7237ED69D6FA /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		372163AE09F3DCBD856F13AD /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		593F874A65890931A217613A /* hlconn.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = hlconn.c; sourceTree = "<group>"; };
+		FFFC707F9AC1E6171D61376A /* hlconn.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = hlconn.h; sourceTree = "<group>"; };
+		276BBED24587F015A69E4B84 /* hlformat.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = hlformat.c; sourceTree = "<group>"; };
+		31C7610675406B000449813C /* hlformat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = hlformat.h; sourceTree = "<group>"; };
+		BC36106F50142A1122C14263 /* hlproto.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = hlproto.c; sourceTree = "<group>"; };
+		2AA0E9D0DED20E0BA09E3CE6 /* hlproto.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = hlproto.h; sourceTree = "<group>"; };
+		304C0F14AE041EB93553B239 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = /System/Library/Frameworks/Cocoa.framework; sourceTree = "<absolute>"; };
+		6A7D03C2F572DCBD832D95E7 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = /System/Library/Frameworks/Security.framework; sourceTree = "<absolute>"; };
+		31BC4C055505C9D777C8756B /* ThrowBack Client.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ThrowBack Client.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C18F88D444D8FE65E18D39E9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0893EA8793CB705303AAEEE /* Cocoa.framework in Frameworks */,
+				315B3E0124E79B64B629B65E /* Security.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4EAE695AD1F489F78EA3E1C6 = {
+			isa = PBXGroup;
+			children = (
+				D36540CDAA07DF7F5828251E /* app */,
+				8BE379243AFC01664FA303D1 /* core */,
+				5A559843A90E30B141C300FB /* Frameworks */,
+				2AC8BA37DAC32D5437812408 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D36540CDAA07DF7F5828251E /* app */ = {
+			isa = PBXGroup;
+			children = (
+				A4D870E7B28244E4353F28EF /* HLAppDelegate.h */,
+				74FB35C176CE0DCD0136ABF0 /* HLAppDelegate.m */,
+				34951BD873B8ED731211809C /* HLClient.h */,
+				74D5CC9AED1F68BB1B4B16E2 /* HLClient.m */,
+				1BD695FF9A110FCE1FFCFDC0 /* HLConnectPane.h */,
+				D0F98DA757AAC95507D53CE9 /* HLConnectPane.m */,
+				FBFCAF53F82519B759BA62BC /* HLDevDriver.h */,
+				D2B48CEFED0B080EE22F3FFE /* HLDevDriver.m */,
+				406467DA6271C42186CE09D7 /* HLFilesPane.h */,
+				A0C2DCAC330E8A9CE4B04E25 /* HLFilesPane.m */,
+				33E32FF1CEAAACC3C699202C /* HLIconStore.h */,
+				3920C5B7B801DA3F8F814A3B /* HLIconStore.m */,
+				8FE30A2BF7406EEC8552F1FA /* HLInfoPane.h */,
+				BD8E4C2A56B9423A0D6098B5 /* HLInfoPane.m */,
+				459965C0C698563DF8686B17 /* HLMainWindowController.h */,
+				29D9B2728A0AC637F76792DF /* HLMainWindowController.m */,
+				E3B5D92F5A76B1F4BFCB390F /* HLMessagePane.h */,
+				B25A909711B13038A235FC73 /* HLMessagePane.m */,
+				839E46020987C3A36082528C /* HLNewsPane.h */,
+				DD3323644BB95F8EF12C0AA9 /* HLNewsPane.m */,
+				DE535C598949FF88E939215D /* HLPane.h */,
+				756E2E16DBB2A346CC85DC1D /* HLPane.m */,
+				CAD79E7170AFDDC22DBA017D /* HLPrefsWindowController.h */,
+				33C2F575CB37B313E77097AC /* HLPrefsWindowController.m */,
+				582AD693D807CAAE8C77CC27 /* HLServerDirectory.h */,
+				8016BDE20E10C023DEADE6A8 /* HLServerDirectory.m */,
+				899751C87F4F89E8483C3C13 /* HLSession.h */,
+				A3E83635E96136F09AB6BD00 /* HLSession.m */,
+				E66E08F8314C58016F0F7A08 /* HLTabBar.h */,
+				207603DE8F993F14D8CF3E6F /* HLTabBar.m */,
+				6F980BC3B4178713BA017267 /* HLTranscriptView.h */,
+				079A5FED9CC959AA5360744B /* HLTranscriptView.m */,
+				460824C2F14E1C8FA1CE2F7A /* HLTransfer.h */,
+				75A1FE7E7ACCA2C0C3C1AEFB /* HLTransfer.m */,
+				3362A4CC6778A6CF4B50B42C /* HLTransfersController.h */,
+				8D300BA972F28A580E159E8E /* HLTransfersController.m */,
+				FD2D53F6A83B2EA8E0835D6F /* HLUserCell.h */,
+				7E507D61C18860D0E444DF19 /* HLUserCell.m */,
+				9886A4B99FAC7237ED69D6FA /* Info.plist */,
+				372163AE09F3DCBD856F13AD /* main.m */,
+			);
+			path = app;
+			sourceTree = "<group>";
+		};
+		8BE379243AFC01664FA303D1 /* core */ = {
+			isa = PBXGroup;
+			children = (
+				593F874A65890931A217613A /* hlconn.c */,
+				FFFC707F9AC1E6171D61376A /* hlconn.h */,
+				276BBED24587F015A69E4B84 /* hlformat.c */,
+				31C7610675406B000449813C /* hlformat.h */,
+				BC36106F50142A1122C14263 /* hlproto.c */,
+				2AA0E9D0DED20E0BA09E3CE6 /* hlproto.h */,
+			);
+			path = core;
+			sourceTree = "<group>";
+		};
+		5A559843A90E30B141C300FB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				304C0F14AE041EB93553B239 /* Cocoa.framework */,
+				6A7D03C2F572DCBD832D95E7 /* Security.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		2AC8BA37DAC32D5437812408 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				31BC4C055505C9D777C8756B /* ThrowBack Client.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0B859D006C3175A62422427B /* ThrowBack */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF064009BFBAE8E986428C4F /* Build configuration list for PBXNativeTarget "ThrowBack" */;
+			buildPhases = (
+				4FDAD6DB49035FA75C21467D /* Resources */,
+				C4D5163706E5908DC9E032F3 /* Sources */,
+				C18F88D444D8FE65E18D39E9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ThrowBack;
+			productInstallPath = "$(HOME)/Applications";
+			productName = "ThrowBack Client";
+			productReference = 31BC4C055505C9D777C8756B /* ThrowBack Client.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = A1806D8FE767B99D399E13F3 /* Build configuration list for PBXProject "ThrowBack" */;
+			compatibilityVersion = "Xcode 3.1";
+			hasScannedForEncodings = 1;
+			mainGroup = 4EAE695AD1F489F78EA3E1C6;
+			productRefGroup = 2AC8BA37DAC32D5437812408 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0B859D006C3175A62422427B /* ThrowBack */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4FDAD6DB49035FA75C21467D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C4D5163706E5908DC9E032F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F476B6277985322DA2604CA0 /* HLAppDelegate.m in Sources */,
+				36BF57849889108502041104 /* HLClient.m in Sources */,
+				64FFF2DF6BBD5B2808FAEB66 /* HLConnectPane.m in Sources */,
+				B31D7DDCFA7222E82154A16F /* HLDevDriver.m in Sources */,
+				3C384062922D309508E5E6A4 /* HLFilesPane.m in Sources */,
+				198B05E3BEDC23565DBADDD5 /* HLIconStore.m in Sources */,
+				7F66B7971C56D9C00DEB8B39 /* HLInfoPane.m in Sources */,
+				B5E0D95E11803BCEDA16DB21 /* HLMainWindowController.m in Sources */,
+				0494FC1CE8735EBD17D8D40A /* HLMessagePane.m in Sources */,
+				6188E1059207C5290B5610DD /* HLNewsPane.m in Sources */,
+				46472B2F4D3F52EA48CF4583 /* HLPane.m in Sources */,
+				F8A46F9A4934F975C040DEB9 /* HLPrefsWindowController.m in Sources */,
+				3AAC331E57A144DC98533277 /* HLServerDirectory.m in Sources */,
+				6253BE9F37372968DD9B85A3 /* HLSession.m in Sources */,
+				CF221830A2D32DCE6A5AB1CC /* HLTabBar.m in Sources */,
+				01597873A70F015D2E7BC4D4 /* HLTranscriptView.m in Sources */,
+				4D5E92E200039A17EE80FF03 /* HLTransfer.m in Sources */,
+				43FA672F3A6B14512CE5615E /* HLTransfersController.m in Sources */,
+				D249ED3E97B4593F5DDE2787 /* HLUserCell.m in Sources */,
+				3EE9A7DF2A2A222EF63BD501 /* main.m in Sources */,
+				8D109D8187A15D4BA2B84A0F /* hlconn.c in Sources */,
+				F92039B88A56AFCEBFBED6FF /* hlformat.c in Sources */,
+				F36EC0C37F15941C1867EAD8 /* hlproto.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D48F58F8CA231B2301441318 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = ppc;
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = "HL_DEV_HOOKS=1";
+				GCC_VERSION = 4.0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.5;
+				PREBINDING = NO;
+				SDKROOT = "$(DEVELOPER_SDK_DIR)/MacOSX10.5.sdk";
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Debug;
+		};
+		6AFE22E70BE079CBB63426F8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = ppc;
+				COPY_PHASE_STRIP = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_VERSION = 4.0;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.5;
+				PREBINDING = NO;
+				SDKROOT = "$(DEVELOPER_SDK_DIR)/MacOSX10.5.sdk";
+				WARNING_CFLAGS = "-Wall";
+			};
+			name = Release;
+		};
+		41EC14BFA61A85B336E4F999 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/core",
+					"$(SRCROOT)/app",
+				);
+				INFOPLIST_FILE = app/Info.plist;
+				INSTALL_PATH = "$(HOME)/Applications";
+				PRODUCT_NAME = "ThrowBack Client";
+			};
+			name = Debug;
+		};
+		8668ED08E8535986A57FA16B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/core",
+					"$(SRCROOT)/app",
+				);
+				INFOPLIST_FILE = app/Info.plist;
+				INSTALL_PATH = "$(HOME)/Applications";
+				PRODUCT_NAME = "ThrowBack Client";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1806D8FE767B99D399E13F3 /* Build configuration list for PBXProject "ThrowBack" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D48F58F8CA231B2301441318 /* Debug */,
+				6AFE22E70BE079CBB63426F8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF064009BFBAE8E986428C4F /* Build configuration list for PBXNativeTarget "ThrowBack" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41EC14BFA61A85B336E4F999 /* Debug */,
+				8668ED08E8535986A57FA16B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

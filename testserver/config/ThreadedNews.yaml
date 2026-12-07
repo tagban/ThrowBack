@@ -1,0 +1,75 @@
+Categories:
+    Classic Macs:
+        Type: [0, 2]
+        Name: Classic Macs
+        Articles: {}
+        SubCats:
+            68k:
+                Type: [0, 3]
+                Name: 68k
+                Articles: {}
+                SubCats: {}
+            PowerPC:
+                Type: [0, 3]
+                Name: PowerPC
+                Articles:
+                    1:
+                        Title: G5 tips
+                        Poster: admin
+                        Date: [7, 234, 0, 0, 1, 179, 155, 160]
+                        PrevArt: [0, 0, 0, 0]
+                        NextArt: [0, 0, 0, 0]
+                        ParentArt: [0, 0, 0, 0]
+                        FirstChildArtArt: [0, 0, 0, 0]
+                        Data: Keep the fans clean.
+                SubCats: {}
+    General:
+        Type: [0, 3]
+        Name: General
+        Articles:
+            1:
+                Title: Welcome to the test server
+                Poster: admin
+                Date: [7, 234, 0, 0, 1, 188, 214, 32]
+                PrevArt: [0, 0, 0, 0]
+                NextArt: [0, 0, 0, 0]
+                ParentArt: [0, 0, 0, 0]
+                FirstChildArtArt: [0, 0, 0, 0]
+                Data: "This is a local mobius server for testing ThrowBack Client.\rNothing here leaves this network."
+            2:
+                Title: 'Re: Welcome to the test server'
+                Poster: guest
+                Date: [7, 234, 0, 0, 1, 190, 39, 160]
+                PrevArt: [0, 0, 0, 0]
+                NextArt: [0, 0, 0, 0]
+                ParentArt: [0, 0, 0, 1]
+                FirstChildArtArt: [0, 0, 0, 0]
+                Data: Thanks! Replies should show up indented under the first post.
+            3:
+                Title: 'Re: Re: Welcome to the test server'
+                Poster: admin
+                Date: [7, 234, 0, 0, 1, 191, 78, 240]
+                PrevArt: [0, 0, 0, 0]
+                NextArt: [0, 0, 0, 0]
+                ParentArt: [0, 0, 0, 2]
+                FirstChildArtArt: [0, 0, 0, 0]
+                Data: And this one is a reply to the reply.
+            4:
+                Title: Second thread
+                Poster: admin
+                Date: [7, 234, 0, 0, 1, 192, 132, 80]
+                PrevArt: [0, 0, 0, 0]
+                NextArt: [0, 0, 0, 5]
+                ParentArt: [0, 0, 0, 0]
+                FirstChildArtArt: [0, 0, 0, 5]
+                Data: A thread with no replies.
+            5:
+                Title: 'Re: Second thread'
+                Poster: ThrowBack Tester
+                Date: [7, 234, 0, 0, 1, 193, 5, 155]
+                PrevArt: [0, 0, 0, 4]
+                NextArt: [0, 0, 0, 0]
+                ParentArt: [0, 0, 0, 4]
+                FirstChildArtArt: [0, 0, 0, 0]
+                Data: "A reply from the G5.\rSecond line."
+        SubCats: {}

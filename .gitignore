@@ -1,0 +1,14 @@
+build/
+devtools/
+testserver/mobius
+testserver/mobius.log
+testserver/hashpw/hashpw
+testserver/mobius-src/
+.DS_Store
+testserver/TEST-ACCOUNTS.md
+testserver/config/Users/
+NOTES.md
+build-release.log
+testserver/config/banner.jpg
+testserver/config/Files/Pictures/
+testserver/config/Files/Software/Big Sample.bin

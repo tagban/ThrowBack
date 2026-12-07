@@ -1,0 +1,1 @@
+Welcome to the local test server.This server exists to test a new Hotline client for PowerPC Macs.
