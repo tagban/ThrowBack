@@ -35,6 +35,7 @@
 - (IBAction)newTab:(id)sender;
 - (IBAction)showConnect:(id)sender;            // the Address form, in this tab if it can
 - (IBAction)showBookmarks:(id)sender;
+- (IBAction)addTracker:(id)sender;              // the Add Tracker sheet, on a connect page
 - (IBAction)closeTab:(id)sender;
 - (IBAction)selectNextTab:(id)sender;
 - (IBAction)selectPreviousTab:(id)sender;

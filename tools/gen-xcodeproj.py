@@ -232,9 +232,12 @@ def main():
         "PREBINDING": "NO",
     }
     project_settings = {
+        # Debug builds are io.github.tagban.throwback-client.debug (see app/Info.plist), so
+        # testing them never touches the settings, caches or running copy of the real app.
         "Debug": dict(common_project, GCC_OPTIMIZATION_LEVEL="0", COPY_PHASE_STRIP="NO",
-                      GCC_PREPROCESSOR_DEFINITIONS="HL_DEV_HOOKS=1"),
-        "Release": dict(common_project, GCC_OPTIMIZATION_LEVEL="2", COPY_PHASE_STRIP="YES"),
+                      GCC_PREPROCESSOR_DEFINITIONS="HL_DEV_HOOKS=1", HL_BUNDLE_ID_SUFFIX=".debug"),
+        "Release": dict(common_project, GCC_OPTIMIZATION_LEVEL="2", COPY_PHASE_STRIP="YES",
+                        HL_BUNDLE_ID_SUFFIX=""),
     }
     target_common = {
         "PRODUCT_NAME": PRODUCT,

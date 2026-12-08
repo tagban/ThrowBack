@@ -13,6 +13,9 @@
 #define FORM_W      360.0
 #define FORM_H      210.0
 
+// Sidebar rows: two headings, the Connect sources, each tracker, then "Add Tracker...".
+enum { ROW_CONNECT_HEAD, ROW_ADDRESS, ROW_BOOKMARKS, ROW_TRACKERS_HEAD, ROW_FIRST_TRACKER };
+
 @interface HLConnectPane ()
 - (void)dealloc;
 - (NSDictionary *)selectedTracker;
@@ -25,7 +28,41 @@
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)table;
 - (id)tableView:(NSTableView *)table objectValueForTableColumn:(NSTableColumn *)col row:(NSInteger)row;
 - (void)tableViewSelectionDidChange:(NSNotification *)note;
+- (BOOL)tableView:(NSTableView *)table shouldSelectRow:(NSInteger)row;
+- (void)tableView:(NSTableView *)table willDisplayCell:(id)cell forTableColumn:(NSTableColumn *)col
+              row:(NSInteger)row;
+- (CGFloat)tableView:(NSTableView *)table heightOfRow:(NSInteger)row;
+- (NSInteger)addTrackerRow;
 @end
+
+// A sidebar cell that can be indented, so rows sit under their heading.
+// Headings get space above them (their rows are taller), as in the Finder's sidebar.
+@interface HLSourceCell : NSTextFieldCell {
+    CGFloat _indent, _top;
+}
+- (void)setIndent:(CGFloat)indent top:(CGFloat)top;
+@end
+
+@implementation HLSourceCell
+- (void)setIndent:(CGFloat)indent top:(CGFloat)top
+{
+    _indent = indent;
+    _top = top;
+}
+
+- (void)drawInteriorWithFrame:(NSRect)frame inView:(NSView *)view
+{
+    frame.origin.x += _indent;
+    frame.size.width -= _indent;
+    frame.origin.y += _top;             // the table is flipped
+    frame.size.height -= _top;
+    [super drawInteriorWithFrame:frame inView:view];
+}
+@end
+
+#define ROW_H           20.0
+#define FIRST_HEAD_H    24.0
+#define HEAD_H          32.0
 
 static NSTextField *label(NSString *text, NSRect frame, NSTextAlignment align)
 {
@@ -86,20 +123,22 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
     [scroll setAutoresizingMask:NSViewHeightSizable | NSViewMaxXMargin];
     _sources = [[NSTableView alloc] initWithFrame:[[scroll contentView] bounds]];
     c = column(@"source", @"Sources", SIDEBAR_W - 4);
+    [c setDataCell:[[[HLSourceCell alloc] initTextCell:@""] autorelease]];
     [[c dataCell] setFont:[NSFont systemFontOfSize:12.0]];
     [[c dataCell] setLineBreakMode:NSLineBreakByTruncatingTail];
     [_sources addTableColumn:c];
     [_sources setHeaderView:nil];
-    [_sources setRowHeight:20];
+    [_sources setRowHeight:ROW_H];
     [_sources setSelectionHighlightStyle:NSTableViewSelectionHighlightStyleSourceList];
     [_sources setDataSource:(id)self];
     [_sources setDelegate:(id)self];
     [scroll setDocumentView:_sources];
     [_view addSubview:scroll];
-    button(_view, NSMakeRect(0, 0, 32, BAR_H), @"+", self, @selector(addTracker:),
-           NSViewMaxYMargin | NSViewMaxXMargin, NSSmallSquareBezelStyle);
+    [button(_view, NSMakeRect(0, 0, 32, BAR_H), @"+", self, @selector(addTracker:),
+            NSViewMaxYMargin | NSViewMaxXMargin, NSSmallSquareBezelStyle) setToolTip:@"Add a tracker"];
     _removeTracker = [button(_view, NSMakeRect(31, 0, 32, BAR_H), @"-", self, @selector(removeTracker:),
                              NSViewMaxYMargin | NSViewMaxXMargin, NSSmallSquareBezelStyle) retain];
+    [_removeTracker setToolTip:@"Remove the selected tracker"];
     {
         // Fill the rest of the sidebar's bottom bar.
         NSButton *rest = button(_view, NSMakeRect(62, 0, SIDEBAR_W - 62, BAR_H), @"", nil, NULL,
@@ -157,6 +196,7 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
     [_listView addSubview:_search];
     _status = [label(@"", NSMakeRect(260, NSHeight(b) - 29, NSWidth([right frame]) - 270, 17), NSRightTextAlignment) retain];
     [_status setTextColor:[NSColor grayColor]];
+    [[_status cell] setLineBreakMode:NSLineBreakByTruncatingTail];
     [_status setAutoresizingMask:NSViewMinYMargin | NSViewWidthSizable];
     [_listView addSubview:_status];
     scroll = [[[NSScrollView alloc] initWithFrame:NSMakeRect(10, 44, NSWidth([right frame]) - 20, NSHeight(b) - 84)] autorelease];
@@ -221,7 +261,7 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
 
 - (NSView *)initialFirstResponder
 {
-    return [_sources selectedRow] == 0 ? (NSView *)_address : (NSView *)_list;
+    return [_sources selectedRow] == ROW_ADDRESS ? (NSView *)_address : (NSView *)_list;
 }
 
 - (void)paneWillClose
@@ -231,25 +271,34 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
 
 #pragma mark Sources
 
+- (NSInteger)addTrackerRow
+{
+    return ROW_FIRST_TRACKER + (NSInteger)[[[HLServerDirectory sharedDirectory] trackers] count];
+}
+
 - (void)selectSource:(NSUInteger)index
 {
-    if (index >= 2 + [[[HLServerDirectory sharedDirectory] trackers] count])
-        index = 0;
-    [_sources selectRowIndexes:[NSIndexSet indexSetWithIndex:index] byExtendingSelection:NO];
+    // index: 0 Address, 1 Bookmarks, 2... trackers.
+    NSInteger row = index == 0 ? ROW_ADDRESS : index == 1 ? ROW_BOOKMARKS : ROW_FIRST_TRACKER + (NSInteger)index - 2;
+    if (row >= [self addTrackerRow])
+        row = ROW_ADDRESS, index = 0;
+    _source = index;
+    [_sources selectRowIndexes:[NSIndexSet indexSetWithIndex:(NSUInteger)row] byExtendingSelection:NO];
+    [_sources scrollRowToVisible:row];
     [self tableViewSelectionDidChange:[NSNotification notificationWithName:NSTableViewSelectionDidChangeNotification
                                                                     object:_sources]];
 }
 
 - (BOOL)bookmarksSelected
 {
-    return [_sources selectedRow] == 1;
+    return [_sources selectedRow] == ROW_BOOKMARKS;
 }
 
 - (NSDictionary *)selectedTracker
 {
-    NSInteger row = [_sources selectedRow];
+    NSInteger row = [_sources selectedRow] - ROW_FIRST_TRACKER;
     NSArray *t = [[HLServerDirectory sharedDirectory] trackers];
-    return row >= 2 && row - 2 < (NSInteger)[t count] ? [t objectAtIndex:row - 2] : nil;
+    return row >= 0 && row < (NSInteger)[t count] ? [t objectAtIndex:row] : nil;
 }
 
 - (NSDictionary *)selectedEntry
@@ -278,6 +327,7 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
     NSString *q = [[_search stringValue] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
     NSArray *all = tracker ? [dir serversForTracker:tracker] : [dir bookmarks];
     NSMutableArray *shown = [NSMutableArray array];
+    BOOL failed;
 
     for (NSDictionary *d in all) {
         if ([q length] &&
@@ -291,10 +341,13 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
     _shown = [shown retain];
     [_list reloadData];
 
+    failed = tracker && ![dir isLoadingTracker:tracker] && [dir errorForTracker:tracker];
+    [_status setTextColor:failed ? [NSColor colorWithCalibratedRed:0.7 green:0.1 blue:0.1 alpha:1.0]
+                                 : [NSColor grayColor]];
     if (tracker && [dir isLoadingTracker:tracker])
         [_status setStringValue:[NSString stringWithFormat:@"Asking %@%C", [tracker objectForKey:@"address"],
                                  (unichar)0x2026]];
-    else if (tracker && [dir errorForTracker:tracker])
+    else if (failed)
         [_status setStringValue:[dir errorForTracker:tracker]];
     else if (tracker || [all count])
         [_status setStringValue:[NSString stringWithFormat:@"%lu of %lu server%@", (unsigned long)[shown count],
@@ -308,7 +361,7 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
 {
     NSInteger row = [_sources selectedRow];
     [_sources reloadData];
-    if (row >= [_sources numberOfRows])
+    if (row < 0 || row >= [self addTrackerRow])     // its tracker was removed
         [self selectSource:1];
     else
         [self filter:nil];
@@ -321,7 +374,7 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
     NSString *nick = [[NSUserDefaults standardUserDefaults] stringForKey:HLDefaultsNick];
     NSDictionary *e;
 
-    if ([_sources selectedRow] == 0) {
+    if ([_sources selectedRow] == ROW_ADDRESS) {
         NSString *address = [[_address stringValue] stringByTrimmingCharactersInSet:
                              [NSCharacterSet whitespaceCharacterSet]];
         NSString *typed = [[_nick stringValue] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
@@ -394,6 +447,12 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
 
     if (code != NSAlertFirstButtonReturn || ![address length])
         return;
+    if (![name length]) {
+        // A suggested tracker keeps its own name.
+        for (NSDictionary *t in [HLServerDirectory publicTrackers])
+            if ([[t objectForKey:@"address"] caseInsensitiveCompare:address] == NSOrderedSame)
+                name = [t objectForKey:@"name"];
+    }
     [[HLServerDirectory sharedDirectory] addTrackerNamed:name address:address];
     [self selectSource:1 + [[[HLServerDirectory sharedDirectory] trackers] count]];
 }
@@ -402,27 +461,45 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
 {
     NSAlert *alert = [[[NSAlert alloc] init] autorelease];
 
+    if ([[self window] attachedSheet])
+        return;
     if (!_trackerForm) {
         _trackerForm = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 300, 56)];
-        [_trackerForm addSubview:label(@"Name:", NSMakeRect(0, 34, 64, 17), NSRightTextAlignment)];
-        _trackerName = [[NSTextField alloc] initWithFrame:NSMakeRect(70, 32, 226, 22)];
-        [_trackerForm addSubview:_trackerName];
-        [_trackerForm addSubview:label(@"Address:", NSMakeRect(0, 4, 64, 17), NSRightTextAlignment)];
-        _trackerAddress = [[NSTextField alloc] initWithFrame:NSMakeRect(70, 2, 226, 22)];
+        [_trackerForm addSubview:label(@"Address:", NSMakeRect(0, 34, 64, 17), NSRightTextAlignment)];
+        _trackerAddress = [[NSComboBox alloc] initWithFrame:NSMakeRect(70, 30, 229, 26)];
         [[_trackerAddress cell] setPlaceholderString:@"tracker.example.com"];
+        [_trackerAddress setCompletes:YES];
+        [_trackerAddress setNumberOfVisibleItems:6];
         [_trackerForm addSubview:_trackerAddress];
-        [_trackerName setNextKeyView:_trackerAddress];
+        [_trackerForm addSubview:label(@"Name:", NSMakeRect(0, 4, 64, 17), NSRightTextAlignment)];
+        _trackerName = [[NSTextField alloc] initWithFrame:NSMakeRect(70, 2, 226, 22)];
+        [[_trackerName cell] setPlaceholderString:@"optional"];
+        [_trackerForm addSubview:_trackerName];
+        [_trackerAddress setNextKeyView:_trackerName];
+    }
+    // Suggest the public trackers that aren't in the list yet.
+    [_trackerAddress removeAllItems];
+    for (NSDictionary *t in [HLServerDirectory publicTrackers]) {
+        BOOL have = NO;
+        for (NSDictionary *mine in [[HLServerDirectory sharedDirectory] trackers])
+            if ([[mine objectForKey:@"address"] caseInsensitiveCompare:[t objectForKey:@"address"]] == NSOrderedSame)
+                have = YES;
+        if (!have)
+            [_trackerAddress addItemWithObjectValue:[t objectForKey:@"address"]];
     }
     [_trackerName setStringValue:@""];
     [_trackerAddress setStringValue:@""];
     [alert setMessageText:@"Add a Tracker"];
-    [alert setInformativeText:@"A tracker lists Hotline servers. Port 5498 unless you give another (host:port)."];
+    [alert setInformativeText:[_trackerAddress numberOfItems]
+     ? @"A tracker lists Hotline servers. Type its address, or pick a public tracker from the menu. "
+       @"The port is 5498 unless you give another (host:port)."
+     : @"A tracker lists Hotline servers. The port is 5498 unless you give another (host:port)."];
     [alert setAccessoryView:_trackerForm];
     [alert addButtonWithTitle:@"Add"];
     [alert addButtonWithTitle:@"Cancel"];
     [alert beginSheetModalForWindow:[self window] modalDelegate:self
                      didEndSelector:@selector(addTrackerEnded:returnCode:contextInfo:) contextInfo:NULL];
-    [[alert window] makeFirstResponder:_trackerName];
+    [[alert window] makeFirstResponder:_trackerAddress];
 }
 
 - (IBAction)removeTracker:(id)sender
@@ -444,7 +521,7 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)table
 {
     if (table == _sources)
-        return 2 + (NSInteger)[[[HLServerDirectory sharedDirectory] trackers] count];
+        return [self addTrackerRow] + 1;
     return (NSInteger)[_shown count];
 }
 
@@ -455,11 +532,16 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
 
     if (table == _sources) {
         NSArray *t = [[HLServerDirectory sharedDirectory] trackers];
-        if (row == 0)
-            return @"Address";
-        if (row == 1)
-            return @"Bookmarks";
-        return row - 2 < (NSInteger)[t count] ? [[t objectAtIndex:row - 2] objectForKey:@"name"] : nil;
+        switch (row) {
+        case ROW_CONNECT_HEAD:  return @"CONNECT";
+        case ROW_ADDRESS:       return @"Address";
+        case ROW_BOOKMARKS:     return @"Bookmarks";
+        case ROW_TRACKERS_HEAD: return @"TRACKERS";
+        }
+        if (row == [self addTrackerRow])
+            return [NSString stringWithFormat:@"Add Tracker%C", (unichar)0x2026];
+        row -= ROW_FIRST_TRACKER;
+        return row >= 0 && row < (NSInteger)[t count] ? [[t objectAtIndex:row] objectForKey:@"name"] : nil;
     }
     if (row < 0 || row >= (NSInteger)[_shown count])
         return nil;
@@ -471,21 +553,73 @@ static NSTableColumn *column(NSString *ident, NSString *title, CGFloat width)
     return [d objectForKey:ident];
 }
 
+// The headings can't be selected. Selecting Add Tracker opens the sheet (see below).
+- (BOOL)tableView:(NSTableView *)table shouldSelectRow:(NSInteger)row
+{
+    return table != _sources || (row != ROW_CONNECT_HEAD && row != ROW_TRACKERS_HEAD);
+}
+
+- (CGFloat)tableView:(NSTableView *)table heightOfRow:(NSInteger)row
+{
+    if (table == _sources && row == ROW_CONNECT_HEAD)
+        return FIRST_HEAD_H;
+    if (table == _sources && row == ROW_TRACKERS_HEAD)
+        return HEAD_H;
+    return ROW_H;
+}
+
+- (void)tableView:(NSTableView *)table willDisplayCell:(id)cell forTableColumn:(NSTableColumn *)col
+              row:(NSInteger)row
+{
+    if (table != _sources || ![cell isKindOfClass:[NSTextFieldCell class]])
+        return;
+    if (row == ROW_CONNECT_HEAD || row == ROW_TRACKERS_HEAD) {
+        // Leopard's source list headings: small, bold, grey-blue capitals.
+        [cell setFont:[NSFont boldSystemFontOfSize:11.0]];
+        [cell setTextColor:[NSColor colorWithCalibratedRed:0.40 green:0.46 blue:0.53 alpha:1.0]];
+        if ([cell isKindOfClass:[HLSourceCell class]])
+            [cell setIndent:0.0 top:(row == ROW_CONNECT_HEAD ? FIRST_HEAD_H : HEAD_H) - 18.0];
+        return;
+    }
+    [cell setFont:[NSFont systemFontOfSize:12.0]];
+    // The selected row's text is drawn white by the source list; leave it be.
+    [cell setTextColor:row == [self addTrackerRow]
+                       ? [NSColor colorWithCalibratedRed:0.15 green:0.35 blue:0.70 alpha:1.0]
+                       : [NSColor controlTextColor]];
+    if ([cell isKindOfClass:[HLSourceCell class]])
+        [cell setIndent:10.0 top:0.0];
+}
+
 - (void)tableViewSelectionDidChange:(NSNotification *)note
 {
+    if ([note object] == _sources && [_sources selectedRow] == [self addTrackerRow]) {
+        // Add Tracker works like a button: put the selection back and open the sheet.
+        // Arrowing down onto it does nothing.
+        BOOL key = [[NSApp currentEvent] type] == NSKeyDown;
+        [self selectSource:_source];
+        if (!key)
+            [self performSelector:@selector(addTracker:) withObject:nil afterDelay:0.0];
+        return;
+    }
     if ([note object] == _sources) {
         NSInteger row = [_sources selectedRow];
-        NSView *want = row <= 0 ? _form : _listView;
+        NSView *want = row == ROW_ADDRESS || row < 0 ? _form : _listView;
         NSView *other = want == _form ? _listView : _form;
         NSDictionary *t = [self selectedTracker];
 
+        if (row == ROW_ADDRESS || row == ROW_BOOKMARKS)
+            _source = row == ROW_ADDRESS ? 0 : 1;
+        else if (row >= ROW_FIRST_TRACKER)
+            _source = 2 + (NSUInteger)(row - ROW_FIRST_TRACKER);
         if ([other superview])
             [other removeFromSuperview];
         if (![want superview]) {
             [want setFrame:NSMakeRect(SIDEBAR_W, 0, NSWidth([_view bounds]) - SIDEBAR_W, NSHeight([_view bounds]))];
             [_view addSubview:want];
         }
-        if (t && ![[HLServerDirectory sharedDirectory] serversForTracker:t])
+        // Ask the tracker the first time, and again if it failed last time.
+        if (t && (![[HLServerDirectory sharedDirectory] serversForTracker:t] ||
+                  [[HLServerDirectory sharedDirectory] errorForTracker:t]))
             [[HLServerDirectory sharedDirectory] fetchTracker:t];
         [self filter:nil];
         if ([_view window])

@@ -28,8 +28,10 @@ Getting started
   and a tab for each private message or user info page.
 - Bookmarks > Add Bookmark (Cmd-D) saves the server you're on. Passwords are
   kept in your keychain.
-- Trackers: click + at the bottom of the connect page's sidebar and enter a
-  tracker address to browse its list of servers.
+- Trackers: the connect page's sidebar lists them under TRACKERS, starting
+  with the public trackers. Click one to see its servers. To add another,
+  click Add Tracker... at the end of the list (or choose Bookmarks > Add
+  Tracker...).
 - Downloads go to your Downloads folder; Window > Show Transfers (Shift-Cmd-T)
   shows their progress.
 - Preferences: your nickname and your icon. The icon picker searches the

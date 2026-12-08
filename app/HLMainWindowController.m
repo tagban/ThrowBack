@@ -415,6 +415,17 @@ static BOOL refuse_if_busy(HLMainWindowController *c)
     [(HLConnectPane *)[s currentPane] selectSource:1];
 }
 
+- (IBAction)addTracker:(id)sender
+{
+    HLSession *s;
+
+    if (refuse_if_busy(self))
+        return;
+    s = [_current isConnectPage] ? _current : [self newSession];
+    [self showWindow:self];
+    [(HLConnectPane *)[s currentPane] addTracker:sender];
+}
+
 - (IBAction)closeTab:(id)sender
 {
     if (refuse_if_busy(self))

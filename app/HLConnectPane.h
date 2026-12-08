@@ -1,12 +1,14 @@
 //
-//  HLConnectPane.h - A server tab before it connects: a sidebar (Address, Bookmarks and
-//  each tracker) beside a connect form or a list of servers.
+//  HLConnectPane.h - A server tab before it connects: a sidebar (Connect: Address and
+//  Bookmarks; Trackers: each tracker, then Add Tracker) beside a connect form or a list
+//  of servers.
 //
 
 #import "HLPane.h"
 
 @interface HLConnectPane : HLPane {
     NSTableView *_sources;
+    NSUInteger _source;                 // the selected source, as selectSource: counts them
     NSButton *_removeTracker;
     NSView *_form;                      // Address
     NSTextField *_address, *_login, *_nick;
@@ -18,7 +20,8 @@
     NSButton *_connect, *_refresh, *_removeBookmark;
     NSArray *_shown;
     NSView *_trackerForm;               // the Add Tracker sheet's fields
-    NSTextField *_trackerName, *_trackerAddress;
+    NSTextField *_trackerName;
+    NSComboBox *_trackerAddress;        // suggests the public trackers
 }
 
 // 0 Address, 1 Bookmarks, 2... trackers.

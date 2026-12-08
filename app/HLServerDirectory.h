@@ -4,7 +4,8 @@
 //  Bookmarks live in the HLBookmarks default (name, address, login); a bookmark's
 //  password, if any, goes in the user's keychain, never in the defaults. Trackers live in
 //  HLTrackers (name, address); their server lists (HTRK protocol, port 5498) are fetched
-//  on a background thread and kept for the session.
+//  on a background thread and kept for the session. Until the user changes the list, it
+//  is the public trackers below.
 //
 
 #import <Cocoa/Cocoa.h>
@@ -19,6 +20,10 @@ extern NSString *const HLServerDirectoryDidChangeNotification;
 }
 
 + (HLServerDirectory *)sharedDirectory;
+
+// The public trackers listed on hlwiki.com (name, address): the starting tracker list,
+// and the suggestions in Add Tracker.
++ (NSArray *)publicTrackers;
 
 // "host[:port]" -> host, and the port (dflt when none is given).
 + (NSString *)hostFromAddress:(NSString *)address defaultPort:(unsigned short)dflt port:(unsigned short *)port;
@@ -35,6 +40,6 @@ extern NSString *const HLServerDirectoryDidChangeNotification;
 - (void)fetchTracker:(NSDictionary *)tracker;
 - (NSArray *)serversForTracker:(NSDictionary *)tracker;     // nil until fetched
 - (BOOL)isLoadingTracker:(NSDictionary *)tracker;
-- (NSString *)errorForTracker:(NSDictionary *)tracker;
+- (NSString *)errorForTracker:(NSDictionary *)tracker;          // a sentence, or nil
 
 @end

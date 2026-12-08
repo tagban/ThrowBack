@@ -9,7 +9,7 @@
 	<key>CFBundleIconFile</key>
 	<string>ThrowBack</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.tagban.throwback-client</string>
+	<string>io.github.tagban.throwback-client${HL_BUNDLE_ID_SUFFIX}</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -19,11 +19,11 @@
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1</string>
+	<string>0.2</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>CFBundleGetInfoString</key>
-	<string>ThrowBack Client 0.1, a Hotline client for Mac OS X 10.5</string>
+	<string>ThrowBack Client 0.2, a Hotline client for Mac OS X 10.5</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright (c) 2026 tagban. MIT License.</string>
 	<key>LSMinimumSystemVersion</key>

@@ -93,6 +93,26 @@ static NSString *split_address(NSString *address, unsigned short dflt, unsigned 
 
 @implementation HLServerDirectory
 
++ (NSArray *)publicTrackers
+{
+    static NSArray *list;
+    if (!list)
+        list = [[NSArray alloc] initWithObjects:
+                [NSDictionary dictionaryWithObjectsAndKeys:@"HLTracker", @"name", @"hltracker.com", @"address", nil],
+                [NSDictionary dictionaryWithObjectsAndKeys:@"Preterhuman", @"name",
+                 @"tracker.preterhuman.net", @"address", nil],
+                [NSDictionary dictionaryWithObjectsAndKeys:@"VesperNet", @"name", @"tracker.vespernet.net", @"address", nil],
+                nil];
+    return list;
+}
+
++ (void)initialize
+{
+    if (self == [HLServerDirectory class])
+        [[NSUserDefaults standardUserDefaults] registerDefaults:
+         [NSDictionary dictionaryWithObject:[self publicTrackers] forKey:kTrackers]];
+}
+
 + (HLServerDirectory *)sharedDirectory
 {
     static HLServerDirectory *shared;
@@ -153,7 +173,11 @@ static NSString *split_address(NSString *address, unsigned short dflt, unsigned 
     int fd = hl_tcp_connect([host UTF8String], port, TRACKER_TIMEOUT_MS, err);
 
     if (fd < 0) {
-        error = [NSString stringWithUTF8String:err];
+        // Most often the tracker is down: say so rather than "connection timed out".
+        if (strstr(err, "timed out") || strstr(err, "refused") || strstr(err, "unreachable"))
+            error = [NSString stringWithFormat:@"No answer from %@. The tracker may be offline.", host];
+        else
+            error = [NSString stringWithFormat:@"Can't reach %@ (%s).", host, err];
         goto done;
     }
     tv.tv_sec = 20;
@@ -161,11 +185,11 @@ static NSString *split_address(NSString *address, unsigned short dflt, unsigned 
     setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
     if (hl_write_all(fd, hello, sizeof hello) != 0 || hl_read_all(fd, head, 6) != 0 ||
         memcmp(head, "HTRK", 4) != 0) {
-        error = @"not a Hotline tracker";
+        error = [NSString stringWithFormat:@"%@ isn't a Hotline tracker.", host];
         goto done;
     }
     if (hl_read_all(fd, head, 8) != 0) {
-        error = @"the tracker closed the connection";
+        error = [NSString stringWithFormat:@"%@ closed the connection.", host];
         goto done;
     }
     total = hl_get16(head + 4);
@@ -187,7 +211,7 @@ static NSString *split_address(NSString *address, unsigned short dflt, unsigned 
         }
         if (hl_read_all(fd, rec, sizeof rec) != 0 || hl_read_all(fd, &len, 1) != 0 ||
             (len && hl_read_all(fd, name, len) != 0)) {
-            error = @"the list ended early";
+            error = [NSString stringWithFormat:@"The list from %@ ended early.", host];
             break;
         }
         name[len] = 0;
@@ -199,7 +223,7 @@ static NSString *split_address(NSString *address, unsigned short dflt, unsigned 
         {
             NSString *n = mac_string(name, len);
             if (hl_read_all(fd, &len, 1) != 0 || (len && hl_read_all(fd, desc, len) != 0)) {
-                error = @"the list ended early";
+                error = [NSString stringWithFormat:@"The list from %@ ended early.", host];
                 break;
             }
             [servers addObject:[NSDictionary dictionaryWithObjectsAndKeys:
@@ -330,7 +354,7 @@ done:
     [_loading removeObject:address];
     [_results setObject:servers forKey:address];
     if (error)
-        [_errors setObject:[NSString stringWithFormat:@"%@: %@", address, error] forKey:address];
+        [_errors setObject:error forKey:address];
     [self changed];
 }
 

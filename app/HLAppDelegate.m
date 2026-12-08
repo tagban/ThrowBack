@@ -166,7 +166,7 @@ static NSMenu *add_submenu(NSMenu *bar, NSString *title)
 
 #ifdef HL_DEV_HOOKS
 // Development hooks (Debug builds only), driven by user defaults so they can be set
-// over ssh with `defaults write io.github.tagban.throwback-client ...` before `open`:
+// over ssh with `defaults write io.github.tagban.throwback-client.debug ...` before `open`:
 //   HLDevAutoConnect      address to connect to at launch (guest, current nickname)
 //   HLDevScreenshotPath   file to write screenshots to (via /usr/sbin/screencapture,
 //                         which works from inside the GUI session, unlike over ssh)
@@ -206,6 +206,8 @@ static NSMenu *add_submenu(NSMenu *bar, NSString *title)
     while ([menu numberOfItems])
         [menu removeItemAtIndex:0];
     add_item(menu, @"Add Bookmark", @selector(addBookmark:), @"d");
+    item = add_item(menu, [NSString stringWithFormat:@"Add Tracker%C", (unichar)0x2026], @selector(addTracker:), nil);
+    [item setTarget:[HLMainWindowController sharedController]];
     item = add_item(menu, @"Show Bookmarks and Trackers", @selector(showBookmarks:), @"b");
     [item setKeyEquivalentModifierMask:NSCommandKeyMask | NSAlternateKeyMask];
     [item setTarget:[HLMainWindowController sharedController]];

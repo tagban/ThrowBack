@@ -93,8 +93,10 @@ A local server keeps tests away from public servers, where other people would se
 tiny tracker that lists a fixed set of servers, in two batches and with a Mac Roman name.
 
 The Debug build has development hooks (`HL_DEV_HOOKS`; none of this is in Release builds).
-Set them with `defaults write io.github.tagban.throwback-client <key> <value>` before
-launching, and delete them afterwards.
+Its bundle ID is `io.github.tagban.throwback-client.debug`, so it keeps its own settings and
+caches and never touches an installed copy of the app. Set the hooks with
+`defaults write io.github.tagban.throwback-client.debug <key> <value>` before launching, and
+delete them afterwards.
 
 | Key | Effect |
 |---|---|

@@ -33,7 +33,8 @@ Power Mac G5. G4 Macs running Leopard should work too, but haven't been tried.
 - **User icons** from the [hlwiki.com](http://hlwiki.com/) icon archive. That includes
   full-width banner icons, which are drawn with the name over them. Preferences has a
   searchable picker over the whole archive.
-- **Bookmarks** (passwords in the keychain) and **trackers**.
+- **Bookmarks** (passwords in the keychain) and **trackers**. The tracker list starts with
+  the public trackers listed on hlwiki.com, and Add Tracker suggests them again if you remove one.
 - **Transfers** in a panel along the bottom of the window.
 - **Text encoding:** Mac Roman throughout, with UTF-8 text from newer clients shown
   correctly.
