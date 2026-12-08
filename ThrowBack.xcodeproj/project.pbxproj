@@ -26,6 +26,7 @@
 		4D5E92E200039A17EE80FF03 /* HLTransfer.m in Sources */ = {isa = PBXBuildFile; fileRef = 75A1FE7E7ACCA2C0C3C1AEFB /* HLTransfer.m */; };
 		43FA672F3A6B14512CE5615E /* HLTransfersController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D300BA972F28A580E159E8E /* HLTransfersController.m */; };
 		D249ED3E97B4593F5DDE2787 /* HLUserCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E507D61C18860D0E444DF19 /* HLUserCell.m */; };
+		52C12812EF174D87D34EB3D3 /* ThrowBack.icns in Resources */ = {isa = PBXBuildFile; fileRef = 30D865BD694C059E2FF1CF2B /* ThrowBack.icns */; };
 		3EE9A7DF2A2A222EF63BD501 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 372163AE09F3DCBD856F13AD /* main.m */; };
 		8D109D8187A15D4BA2B84A0F /* hlconn.c in Sources */ = {isa = PBXBuildFile; fileRef = 593F874A65890931A217613A /* hlconn.c */; };
 		F92039B88A56AFCEBFBED6FF /* hlformat.c in Sources */ = {isa = PBXBuildFile; fileRef = 276BBED24587F015A69E4B84 /* hlformat.c */; };
@@ -74,6 +75,7 @@
 		FD2D53F6A83B2EA8E0835D6F /* HLUserCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLUserCell.h; sourceTree = "<group>"; };
 		7E507D61C18860D0E444DF19 /* HLUserCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLUserCell.m; sourceTree = "<group>"; };
 		9886A4B99FAC7237ED69D6FA /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		30D865BD694C059E2FF1CF2B /* ThrowBack.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = ThrowBack.icns; sourceTree = "<group>"; };
 		372163AE09F3DCBD856F13AD /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		593F874A65890931A217613A /* hlconn.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = hlconn.c; sourceTree = "<group>"; };
 		FFFC707F9AC1E6171D61376A /* hlconn.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = hlconn.h; sourceTree = "<group>"; };
@@ -151,6 +153,7 @@
 				FD2D53F6A83B2EA8E0835D6F /* HLUserCell.h */,
 				7E507D61C18860D0E444DF19 /* HLUserCell.m */,
 				9886A4B99FAC7237ED69D6FA /* Info.plist */,
+				30D865BD694C059E2FF1CF2B /* ThrowBack.icns */,
 				372163AE09F3DCBD856F13AD /* main.m */,
 			);
 			path = app;
@@ -230,6 +233,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				52C12812EF174D87D34EB3D3 /* ThrowBack.icns in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

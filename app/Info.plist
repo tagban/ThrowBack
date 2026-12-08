@@ -6,6 +6,8 @@
 	<string>English</string>
 	<key>CFBundleExecutable</key>
 	<string>${EXECUTABLE_NAME}</string>
+	<key>CFBundleIconFile</key>
+	<string>ThrowBack</string>
 	<key>CFBundleIdentifier</key>
 	<string>io.github.tagban.throwback-client</string>
 	<key>CFBundleInfoDictionaryVersion</key>

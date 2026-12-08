@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Write ThrowBack.xcodeproj/project.pbxproj for Xcode 3.1 (the G5's Xcode 3.1.4).
 
-The project lists every .m/.c/.h in app/ and core/ (not core/test). Rerun after adding
-or removing source files:  tools/gen-xcodeproj.py
+The project lists every .m/.c/.h in app/ and core/ (not core/test), and copies the app
+icon (app/*.icns) into Resources. Rerun after adding or removing source files:
+  tools/gen-xcodeproj.py
 Object IDs are derived from names, so regenerating gives the same file.
 """
 import hashlib
@@ -20,7 +21,9 @@ FILE_TYPES = {
     ".c": "sourcecode.c.c",
     ".h": "sourcecode.c.h",
     ".plist": "text.plist.xml",
+    ".icns": "image.icns",
 }
+RESOURCES = (".icns",)           # copied into the app's Resources
 
 
 def oid(*parts):
@@ -68,13 +71,19 @@ def main():
     w("")
 
     sources = []   # (build id, file id, name)
+    resources = []
     w("/* Begin PBXBuildFile section */")
     for g in GROUPS:
         for n in files[g]:
-            if os.path.splitext(n)[1] in (".m", ".c"):
+            ext = os.path.splitext(n)[1]
+            if ext in (".m", ".c"):
                 b, f = oid("build", g, n), oid("file", g, n)
                 sources.append((b, f, n))
                 w(f"\t\t{b} /* {n} in Sources */ = {{isa = PBXBuildFile; fileRef = {f} /* {n} */; }};")
+            elif ext in RESOURCES:
+                b, f = oid("build", g, n), oid("file", g, n)
+                resources.append((b, f, n))
+                w(f"\t\t{b} /* {n} in Resources */ = {{isa = PBXBuildFile; fileRef = {f} /* {n} */; }};")
     for name, (ref, build) in fw.items():
         w(f"\t\t{build} /* {name}.framework in Frameworks */ = {{isa = PBXBuildFile; "
           f"fileRef = {ref} /* {name}.framework */; }};")
@@ -84,9 +93,10 @@ def main():
     w("/* Begin PBXFileReference section */")
     for g in GROUPS:
         for n in files[g]:
-            t = FILE_TYPES[os.path.splitext(n)[1]]
-            w(f"\t\t{oid('file', g, n)} /* {n} */ = {{isa = PBXFileReference; fileEncoding = 4; "
-              f"lastKnownFileType = {t}; path = {q(n)}; sourceTree = \"<group>\"; }};")
+            ext = os.path.splitext(n)[1]
+            enc = "" if ext in RESOURCES else "fileEncoding = 4; "
+            w(f"\t\t{oid('file', g, n)} /* {n} */ = {{isa = PBXFileReference; {enc}"
+              f"lastKnownFileType = {FILE_TYPES[ext]}; path = {q(n)}; sourceTree = \"<group>\"; }};")
     for name, (ref, build) in fw.items():
         w(f"\t\t{ref} /* {name}.framework */ = {{isa = PBXFileReference; lastKnownFileType = "
           f"wrapper.framework; name = {name}.framework; path = /System/Library/Frameworks/{name}.framework; "
@@ -186,7 +196,10 @@ def main():
     w(f"\t\t{phase_resources} /* Resources */ = {{")
     w("\t\t\tisa = PBXResourcesBuildPhase;")
     w("\t\t\tbuildActionMask = 2147483647;")
-    w("\t\t\tfiles = (\n\t\t\t);")
+    w("\t\t\tfiles = (")
+    for b, f, n in resources:
+        w(f"\t\t\t\t{b} /* {n} in Resources */,")
+    w("\t\t\t);")
     w("\t\t\trunOnlyForDeploymentPostprocessing = 0;")
     w("\t\t};")
     w("/* End PBXResourcesBuildPhase section */")
@@ -277,7 +290,7 @@ def main():
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write("\n".join(out) + "\n")
-    print(f"wrote {os.path.relpath(path, ROOT)}: {len(sources)} sources")
+    print(f"wrote {os.path.relpath(path, ROOT)}: {len(sources)} sources, {len(resources)} resources")
 
 
 if __name__ == "__main__":
